@@ -1,0 +1,30 @@
+station_code,place,station_name,canton,elevation_m,latitude,longitude,temperature_since,precipitation_since,sunshine_since,in_average
+ALT,Altdorf,Altdorf,UR,438,46.887069,8.621894,1864,1864,1959,true
+ANT,Andermatt,Andermatt,UR,1435,46.630914,8.580553,1864,1881,,true
+BAS,Basel,Basel / Binningen,BL,316,47.541142,7.583525,1755,1864,1886,true
+BER,Bern,Bern / Zollikofen,BE,553,46.990744,7.464061,1864,1864,1887,true
+CDF,La Chaux-de-Fonds,La Chaux-de-Fonds,NE,1017,47.082947,6.792314,1901,1900,1901,false
+CHD,Château-d'Oex,Château-d'Oex,VD,1028,46.479819,7.139656,1879,1879,,false
+CHM,Chaumont,Chaumont,NE,1136,47.049169,6.978825,1864,1864,,true
+DAV,Davos,Davos,GR,1594,46.812969,9.843558,1864,1867,1885,true
+ELM,Elm,Elm,GL,958,46.923742,9.175347,1879,1879,,false
+ENG,Engelberg,Engelberg,OW,1036,46.821639,8.410514,1864,1864,1970,true
+GRC,Grächen,Grächen,VS,1605,46.195314,7.836822,1864,1901,,true
+GRH,Grimsel,Grimsel Hospiz,BE,1980,46.571689,8.333256,1932,1932,1986,false
+GSB,Great St Bernard,Col du Grand St-Bernard,VS,2472,45.869092,7.170683,1818,1901,1982,true
+GVE,Geneva,Genève / Cointrin,GE,411,46.247519,6.127742,1753,1864,1897,true
+JUN,Jungfraujoch,Jungfraujoch,VS,3571,46.547556,7.985444,1933,,1960,false
+LUG,Lugano,Lugano,TI,273,46.004217,8.960322,1864,1864,1886,true
+LUZ,Lucerne,Luzern,LU,454,47.036439,8.301022,1871,1864,1901,false
+MER,Meiringen,Meiringen,BE,589,46.732222,8.169247,1890,1890,,false
+NEU,Neuchâtel,Neuchâtel,NE,485,47.000067,6.953297,1864,1864,1901,true
+OTL,Locarno,Locarno / Monti,TI,367,46.172256,8.787494,1883,1883,1959,false
+PAY,Payerne,Payerne,VD,490,46.811581,6.942469,1965,1965,1965,false
+RAG,Bad Ragaz,Bad Ragaz,SG,497,47.016631,9.502594,1864,1959,,true
+SAE,Säntis,Säntis,AI,2501,47.249447,9.343469,1864,1883,1888,true
+SAM,Samedan,Samedan,GR,1709,46.526247,9.879469,1864,1864,1901,true
+SBE,San Bernardino,S. Bernardino,GR,1639,46.463542,9.1847,1864,1901,1970,true
+SIA,Segl-Maria,Segl-Maria,GR,1804,46.432331,9.762325,1864,1864,,true
+SIO,Sion,Sion,VS,482,46.21865,7.330203,1864,1864,1901,true
+SMA,Zurich,Zürich / Fluntern,ZH,604,47.381003,8.567194,1864,1864,1884,true
+STG,St. Gallen,St. Gallen,SG,776,47.425475,9.398528,1864,1866,1959,true

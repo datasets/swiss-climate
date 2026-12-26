@@ -1,0 +1,621 @@
+{
+  "name": "swiss-climate",
+  "title": "Switzerland Climate and Temperature by Station",
+  "description": "Switzerland's long-running weather stations were 2.8 °C warmer in 2016-2025 than in the late 1800s, and on average across them, the ten warmest years since 1864 all came after 2010. Yearly temperature, rain, sunshine, frost and hot days at 29 national climate stations, from MeteoSwiss.",
+  "status": "monitored",
+  "keywords": [
+    "switzerland climate",
+    "switzerland temperature",
+    "swiss weather data",
+    "climate change switzerland",
+    "switzerland rainfall",
+    "switzerland sunshine hours",
+    "zurich temperature",
+    "geneva temperature",
+    "meteoswiss",
+    "frost days",
+    "historical temperature data"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0 International",
+      "path": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "MeteoSwiss, Climate stations: homogeneous data series",
+      "path": "https://opendatadocs.meteoswiss.ch/c-climate-data/c1-climate-stations_homogeneous"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "monthly",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 400,
+    "gate": {
+      "resources": {
+        "data/stations-yearly.csv": {
+          "minRows": 4600,
+          "key": [
+            "station_code",
+            "year"
+          ],
+          "dateField": "year",
+          "maxKeyLoss": 0
+        },
+        "data/average-temperature.csv": {
+          "minRows": 162,
+          "key": [
+            "year"
+          ],
+          "dateField": "year",
+          "maxKeyLoss": 0
+        },
+        "data/days-then-and-now.csv": {
+          "minRows": 15,
+          "key": [
+            "station_code"
+          ]
+        },
+        "data/stations.csv": {
+          "minRows": 29,
+          "key": [
+            "station_code"
+          ],
+          "maxKeyLoss": 0
+        }
+      }
+    }
+  },
+  "resources": [
+    {
+      "name": "stations-yearly",
+      "path": "data/stations-yearly.csv",
+      "title": "Yearly climate at 29 stations",
+      "mediatype": "text/csv",
+      "description": "One row per station and year. An empty cell means the station has no figure for that year.",
+      "schema": {
+        "fields": [
+          {
+            "name": "station_code",
+            "type": "string",
+            "description": "MeteoSwiss's three-letter station code"
+          },
+          {
+            "name": "place",
+            "type": "string",
+            "description": "Plain place name (our wording; the source's own name is in stations.csv)"
+          },
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Calendar year"
+          },
+          {
+            "name": "mean_temperature_c",
+            "type": "number",
+            "description": "Mean air temperature of the year, 2 m above ground, °C"
+          },
+          {
+            "name": "mean_daily_minimum_temperature_c",
+            "type": "number",
+            "description": "Average of each day's lowest temperature, °C"
+          },
+          {
+            "name": "mean_daily_maximum_temperature_c",
+            "type": "number",
+            "description": "Average of each day's highest temperature, °C"
+          },
+          {
+            "name": "lowest_temperature_c",
+            "type": "number",
+            "description": "Lowest temperature of the year, °C"
+          },
+          {
+            "name": "highest_temperature_c",
+            "type": "number",
+            "description": "Highest temperature of the year, °C"
+          },
+          {
+            "name": "frost_days",
+            "type": "integer",
+            "description": "Days when the temperature fell below 0 °C"
+          },
+          {
+            "name": "ice_days",
+            "type": "integer",
+            "description": "Days when the temperature stayed below 0 °C"
+          },
+          {
+            "name": "summer_days",
+            "type": "integer",
+            "description": "Days that reached 25 °C or more"
+          },
+          {
+            "name": "hot_days",
+            "type": "integer",
+            "description": "Days that reached 30 °C or more"
+          },
+          {
+            "name": "very_hot_days",
+            "type": "integer",
+            "description": "Days that reached 35 °C or more"
+          },
+          {
+            "name": "tropical_nights",
+            "type": "integer",
+            "description": "Days when the temperature never fell below 20 °C"
+          },
+          {
+            "name": "precipitation_mm",
+            "type": "number",
+            "description": "Rain and melted snow over the year, mm"
+          },
+          {
+            "name": "wet_days",
+            "type": "integer",
+            "description": "Days with 1 mm or more of precipitation"
+          },
+          {
+            "name": "longest_wet_spell_days",
+            "type": "integer",
+            "description": "Longest run of days with 1 mm or more, in days"
+          },
+          {
+            "name": "longest_dry_spell_days",
+            "type": "integer",
+            "description": "Longest run of days with less than 1 mm, in days"
+          },
+          {
+            "name": "sunshine_hours",
+            "type": "number",
+            "description": "Hours of sunshine over the year (the source gives minutes)"
+          },
+          {
+            "name": "global_radiation_w_per_m2",
+            "type": "integer",
+            "description": "Mean solar radiation reaching the ground, W/m²"
+          },
+          {
+            "name": "station_pressure_hpa",
+            "type": "number",
+            "description": "Mean air pressure at the station's own height, not reduced to sea level, hPa"
+          },
+          {
+            "name": "vapour_pressure_hpa",
+            "type": "number",
+            "description": "Mean vapour pressure, a measure of the moisture in the air, hPa"
+          },
+          {
+            "name": "wind_speed_m_per_s",
+            "type": "number",
+            "description": "Mean wind speed, m/s"
+          },
+          {
+            "name": "heating_degree_days",
+            "type": "number",
+            "description": "How much heating the year called for: 20 °C minus the day's mean temperature, summed over days with a mean of 12 °C or less"
+          },
+          {
+            "name": "cooling_degree_days",
+            "type": "number",
+            "description": "How much cooling the year called for: the day's mean temperature minus 18.3 °C, summed over days above that"
+          }
+        ],
+        "primaryKey": [
+          "station_code",
+          "year"
+        ]
+      }
+    },
+    {
+      "name": "average-temperature",
+      "path": "data/average-temperature.csv",
+      "title": "Average temperature of the 20 longest-running stations",
+      "mediatype": "text/csv",
+      "description": "Simple average of the 20 stations with a mean temperature for every year since 1864. Our calculation.",
+      "schema": {
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Calendar year"
+          },
+          {
+            "name": "mean_temperature_c",
+            "type": "number",
+            "description": "Average of the 20 stations' yearly mean temperatures, °C"
+          },
+          {
+            "name": "difference_from_1871_1900_c",
+            "type": "number",
+            "description": "Difference from the same stations' average over 1871-1900, °C"
+          },
+          {
+            "name": "ten_year_average_difference_c",
+            "type": "number",
+            "description": "Average difference over the ten years ending in this year, °C; empty before 1873"
+          }
+        ],
+        "primaryKey": [
+          "year"
+        ]
+      }
+    },
+    {
+      "name": "days-then-and-now",
+      "path": "data/days-then-and-now.csv",
+      "title": "Hot and frosty days a year, 1960s and the last ten years",
+      "mediatype": "text/csv",
+      "description": "Average days a year in 1961-1970 and in the latest ten years, for the 19 stations with every year of both periods. Our calculation.",
+      "schema": {
+        "fields": [
+          {
+            "name": "station_code",
+            "type": "string",
+            "description": "MeteoSwiss's three-letter station code"
+          },
+          {
+            "name": "place",
+            "type": "string",
+            "description": "Plain place name (our wording; the source's own name is in stations.csv)"
+          },
+          {
+            "name": "elevation_m",
+            "type": "number",
+            "description": "Height above sea level, m"
+          },
+          {
+            "name": "latest_period",
+            "type": "string",
+            "description": "The ten years the _latest columns cover"
+          },
+          {
+            "name": "summer_days_1961_1970",
+            "type": "number",
+            "description": "Average days a year reaching 25 °C or more, 1961-1970"
+          },
+          {
+            "name": "summer_days_latest",
+            "type": "number",
+            "description": "Average days a year reaching 25 °C or more, latest ten years"
+          },
+          {
+            "name": "hot_days_1961_1970",
+            "type": "number",
+            "description": "Average days a year reaching 30 °C or more, 1961-1970"
+          },
+          {
+            "name": "hot_days_latest",
+            "type": "number",
+            "description": "Average days a year reaching 30 °C or more, latest ten years"
+          },
+          {
+            "name": "frost_days_1961_1970",
+            "type": "number",
+            "description": "Average days a year falling below 0 °C, 1961-1970"
+          },
+          {
+            "name": "frost_days_latest",
+            "type": "number",
+            "description": "Average days a year falling below 0 °C, latest ten years"
+          },
+          {
+            "name": "ice_days_1961_1970",
+            "type": "number",
+            "description": "Average days a year staying below 0 °C, 1961-1970"
+          },
+          {
+            "name": "ice_days_latest",
+            "type": "number",
+            "description": "Average days a year staying below 0 °C, latest ten years"
+          }
+        ],
+        "primaryKey": [
+          "station_code"
+        ]
+      }
+    },
+    {
+      "name": "stations",
+      "path": "data/stations.csv",
+      "title": "The 29 stations",
+      "mediatype": "text/csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "station_code",
+            "type": "string",
+            "description": "MeteoSwiss's three-letter station code"
+          },
+          {
+            "name": "place",
+            "type": "string",
+            "description": "Plain place name (our wording; the source's own name is in stations.csv)"
+          },
+          {
+            "name": "station_name",
+            "type": "string",
+            "description": "Name in the source"
+          },
+          {
+            "name": "canton",
+            "type": "string",
+            "description": "Canton, two-letter code"
+          },
+          {
+            "name": "elevation_m",
+            "type": "number",
+            "description": "Height above sea level, m"
+          },
+          {
+            "name": "latitude",
+            "type": "number",
+            "description": "Degrees north (WGS84)"
+          },
+          {
+            "name": "longitude",
+            "type": "number",
+            "description": "Degrees east (WGS84)"
+          },
+          {
+            "name": "temperature_since",
+            "type": "year",
+            "description": "First year with a mean temperature in this data"
+          },
+          {
+            "name": "precipitation_since",
+            "type": "year",
+            "description": "First year with a precipitation total in this data; empty if none"
+          },
+          {
+            "name": "sunshine_since",
+            "type": "year",
+            "description": "First year with a sunshine total in this data; empty if none"
+          },
+          {
+            "name": "in_average",
+            "type": "boolean",
+            "description": "Whether the station is one of the 20 in average-temperature.csv"
+          }
+        ],
+        "primaryKey": [
+          "station_code"
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "warming",
+      "title": "Switzerland's long-running stations are now 2.8 °C warmer than in the late 1800s",
+      "description": "Average temperature at the 20 Swiss stations with records for every year since 1864, compared with their 1871-1900 average. Grey: single years. Black: the average of the ten years up to that point. The warmest year, 2022, was 3.5 °C above; the last year below the old average was 1980, just.",
+      "resourceName": "average-temperature",
+      "specType": "plot",
+      "spec": {
+        "height": 400,
+        "x": {
+          "label": null,
+          "tickFormat": "d"
+        },
+        "y": {
+          "label": "°C above or below the 1871-1900 average",
+          "tickFormat": ".1f",
+          "domain": [
+            -1.5,
+            4.2
+          ]
+        },
+        "marks": [
+          {
+            "type": "ruleY",
+            "y": "y",
+            "stroke": "#8b929d",
+            "strokeDasharray": "4,4",
+            "tip": false,
+            "staticData": [
+              {
+                "y": 0
+              }
+            ]
+          },
+          {
+            "type": "line",
+            "x": "year",
+            "y": "difference_from_1871_1900_c",
+            "stroke": "#b6bcc6"
+          },
+          {
+            "type": "line",
+            "x": "year",
+            "y": "ten_year_average_difference_c",
+            "stroke": "#111827"
+          },
+          {
+            "type": "text",
+            "x": "year",
+            "y": "value",
+            "text": "label",
+            "dy": -10,
+            "textAnchor": "end",
+            "staticData": [
+              {
+                "year": 2025,
+                "value": 3.47,
+                "label": "Warmest year, 2022: +3.5 °C"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "x": "year",
+            "y": "value",
+            "text": "label",
+            "textAnchor": "end",
+            "stroke": "#111827",
+            "staticData": [
+              {
+                "year": 2012,
+                "value": 3.05,
+                "label": "2016-2025 average: +2.8 °C"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "summer-days",
+      "title": "Summer days have about doubled in Swiss towns since the 1960s",
+      "description": "Days a year that reach 25 °C, at the 13 stations below 1,000 m with full records for both periods. Grey: the yearly average in 1961-1970. The whole bar: 2016-2025. Locarno and Lugano, south of the Alps, went from under 50 to over 90 days; Zurich from about 31 to 57.",
+      "resourceName": "days-then-and-now",
+      "specType": "plot",
+      "spec": {
+        "height": 400,
+        "marginLeft": 90,
+        "filter": [
+          {
+            "field": "elevation_m",
+            "lte": 1000
+          }
+        ],
+        "x": {
+          "label": "Days a year reaching 25 °C",
+          "tickFormat": "d",
+          "domain": [
+            0,
+            110
+          ]
+        },
+        "y": {
+          "label": null,
+          "grid": false
+        },
+        "marks": [
+          {
+            "type": "barX",
+            "x": "summer_days_latest",
+            "y": "place",
+            "fill": "#111827",
+            "sort": "summer_days_latest"
+          },
+          {
+            "type": "barX",
+            "x": "summer_days_1961_1970",
+            "y": "place",
+            "fill": "#b6bcc6",
+            "tip": false
+          },
+          {
+            "type": "text",
+            "x": "x",
+            "y": "place",
+            "text": "label",
+            "textAnchor": "start",
+            "dx": 6,
+            "staticData": [
+              {
+                "place": "Locarno",
+                "x": 94,
+                "label": "94"
+              },
+              {
+                "place": "Lugano",
+                "x": 91,
+                "label": "91"
+              },
+              {
+                "place": "Sion",
+                "x": 89,
+                "label": "89"
+              },
+              {
+                "place": "Geneva",
+                "x": 81,
+                "label": "81"
+              },
+              {
+                "place": "Basel",
+                "x": 75,
+                "label": "75"
+              },
+              {
+                "place": "Neuchâtel",
+                "x": 66,
+                "label": "66"
+              },
+              {
+                "place": "Lucerne",
+                "x": 63,
+                "label": "63"
+              },
+              {
+                "place": "Bad Ragaz",
+                "x": 62,
+                "label": "62"
+              },
+              {
+                "place": "Bern",
+                "x": 60,
+                "label": "60"
+              },
+              {
+                "place": "Zurich",
+                "x": 57,
+                "label": "57"
+              },
+              {
+                "place": "Altdorf",
+                "x": 54,
+                "label": "54"
+              },
+              {
+                "place": "Meiringen",
+                "x": 51,
+                "label": "51"
+              },
+              {
+                "place": "St. Gallen",
+                "x": 27,
+                "label": "27"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "x": "x",
+            "y": "place",
+            "text": "label",
+            "textAnchor": "start",
+            "dx": 4,
+            "staticData": [
+              {
+                "place": "Locarno",
+                "x": 0,
+                "label": "1961-1970"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "x": "x",
+            "y": "place",
+            "text": "label",
+            "textAnchor": "start",
+            "dx": 4,
+            "stroke": "#ffffff",
+            "staticData": [
+              {
+                "place": "Locarno",
+                "x": 48.4,
+                "label": "2016-2025"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
