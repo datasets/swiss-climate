@@ -391,7 +391,7 @@
     {
       "name": "warming",
       "title": "Switzerland's long-running stations are now 2.8 °C warmer than in the late 1800s",
-      "description": "Average temperature at the 20 Swiss stations with records for every year since 1864, compared with their 1871-1900 average. Grey: single years. Black: the average of the ten years up to that point. The warmest year, 2022, was 3.5 °C above; the last year below the old average was 1980, just.",
+      "description": "Average temperature at the 20 Swiss stations with records for every year since 1864, compared with their 1871-1900 average. Grey: single years. Black: the average of the ten years up to that point, +2.8 °C for 2016-2025. The warmest year, 2022, was 3.5 °C above; the last year below the old average was 1980, just.",
       "resourceName": "average-temperature",
       "specType": "plot",
       "spec": {
@@ -453,13 +453,19 @@
             "x": "year",
             "y": "value",
             "text": "label",
-            "textAnchor": "end",
+            "textAnchor": "start",
+            "dx": 4,
             "stroke": "#111827",
             "staticData": [
               {
-                "year": 2012,
-                "value": 3.05,
-                "label": "2016-2025 average: +2.8 °C"
+                "year": 2025,
+                "value": 2.8,
+                "label": "+2.8"
+              },
+              {
+                "year": 2032,
+                "value": 2.8,
+                "label": ""
               }
             ]
           }
@@ -469,7 +475,7 @@
     {
       "name": "summer-days",
       "title": "Summer days have about doubled in Swiss towns since the 1960s",
-      "description": "Days a year that reach 25 °C, at the 13 stations below 1,000 m with full records for both periods. Grey: the yearly average in 1961-1970. The whole bar: 2016-2025. Locarno and Lugano, south of the Alps, went from under 50 to over 90 days; Zurich from about 31 to 57.",
+      "description": "Days a year that reach 25 °C, at the 13 stations below 1,000 m with full records for both periods. Bars: the yearly average in 2016-2025. Dots: 1961-1970. Locarno and Lugano, south of the Alps, went from under 50 to over 90 days; Zurich from about 31 to 57.",
       "resourceName": "days-then-and-now",
       "specType": "plot",
       "spec": {
@@ -482,7 +488,7 @@
           }
         ],
         "x": {
-          "label": "Days a year reaching 25 °C",
+          "label": "Days reaching 25 °C: bar 2016-25, dot 1961-70",
           "tickFormat": "d",
           "domain": [
             0,
@@ -502,11 +508,11 @@
             "sort": "summer_days_latest"
           },
           {
-            "type": "barX",
+            "type": "dot",
             "x": "summer_days_1961_1970",
             "y": "place",
-            "fill": "#b6bcc6",
-            "tip": false
+            "fill": "#ffffff",
+            "r": 5
           },
           {
             "type": "text",
@@ -588,13 +594,69 @@
             "x": "x",
             "y": "place",
             "text": "label",
-            "textAnchor": "start",
-            "dx": 4,
+            "textAnchor": "end",
+            "dx": -9,
+            "stroke": "#ffffff",
             "staticData": [
               {
                 "place": "Locarno",
-                "x": 0,
-                "label": "1961-1970"
+                "x": 48.4,
+                "label": "48"
+              },
+              {
+                "place": "Lugano",
+                "x": 47.1,
+                "label": "47"
+              },
+              {
+                "place": "Sion",
+                "x": 52.2,
+                "label": "52"
+              },
+              {
+                "place": "Geneva",
+                "x": 45.3,
+                "label": "45"
+              },
+              {
+                "place": "Basel",
+                "x": 40.7,
+                "label": "41"
+              },
+              {
+                "place": "Bern",
+                "x": 29.8,
+                "label": "30"
+              },
+              {
+                "place": "Zurich",
+                "x": 30.5,
+                "label": "31"
+              },
+              {
+                "place": "Altdorf",
+                "x": 24,
+                "label": "24"
+              },
+              {
+                "place": "Meiringen",
+                "x": 19.3,
+                "label": "19"
+              },
+              {
+                "place": "Neuchâtel",
+                "x": 30.3,
+                "label": "30"
+              },
+              {
+                "place": "Lucerne",
+                "x": 30.9,
+                "label": "31"
+              },
+              {
+                "place": "Bad Ragaz",
+                "x": 30.9,
+                "label": "31"
               }
             ]
           },
@@ -604,13 +666,13 @@
             "y": "place",
             "text": "label",
             "textAnchor": "start",
-            "dx": 4,
+            "dx": 9,
             "stroke": "#ffffff",
             "staticData": [
               {
-                "place": "Locarno",
-                "x": 48.4,
-                "label": "2016-2025"
+                "place": "St. Gallen",
+                "x": 11.7,
+                "label": "12"
               }
             ]
           }
